@@ -40,6 +40,23 @@
 .app[data-tab="prazdniki"] #prazdniki > .app-title:first-child:not(.on-dark) :is(h1, .hand) { text-shadow: 0 0 6px var(--lav-pale), 0 0 14px var(--lav-pale); }
 .app .hero-text.paper-frame { position: relative; z-index: 1; max-width: 608px; margin: -26px 14px 0; padding: 18px 14px 20px; }
 @media (min-width: 640px) { .app .hero-text.paper-frame { margin-inline: auto; } }
+/* от 1100px style.css ставит текст сайта поверх сцены (position: absolute); в приложении лист лежит под сценой — отменяем */
+@media (min-width: 1100px) {
+  .app .hero { height: auto; min-height: 0; overflow: visible; }
+  /* сцена не шире 1000px — иначе на широком экране лист с названием уходит за первый экран; края растворяются в фоне */
+  .app .hero-art { position: relative; aspect-ratio: auto; max-width: 1000px; margin-inline: auto;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(#000 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(#000 85%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .app .hero-text.paper-frame { position: relative; left: auto; top: auto; transform: none; width: auto; }
+  .app .hero-text h1 { white-space: normal; }
+  .app .hero-text .btns { flex-direction: row; }
+  .app .hero-text .btns .btn { flex: 1 1 auto; white-space: nowrap; }
+  .app #afisha { margin-top: 0; padding-top: 16px; }
+  /* кремовое небо по бокам суженной сцены — без шва; боковая лаванда от сцены отрывается, поэтому её прячем */
+  .app { background: var(--eminence) linear-gradient(var(--paper) 0, var(--paper) 480px, var(--lav-pale) 640px, var(--lav-soft) max(30%, 1000px), var(--eminence) 100%); }
+  .app-side { display: none; }
+}
 .app-stage > main { position: relative; z-index: 1; }
 
 /* Нарисованные птицы шапки летают по небу между домом и совой.
