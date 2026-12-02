@@ -16,7 +16,8 @@ const evId = (ev) => `${ev.date}-${ev.time}-${ev.mk || ev.title}`;
 const parseDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const dayLabel = (s) => { const d = parseDate(s); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
 const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const todayStr = () => isoDate(new Date());
+// AFISHA_TODAY — «сегодня» для афиши, если страница его задала (мини-приложение для портфолио показывает ноябрь); иначе настоящая дата
+const todayStr = () => window.AFISHA_TODAY || isoDate(new Date());
 const isPast = (ev) => ev.date < todayStr();
 const byTime = (a, b) => (a.date + a.time).localeCompare(b.date + b.time);
 
@@ -144,7 +145,7 @@ function initAfisha(root) {
       : `<p class="empty">До конца месяца событий больше нет. Следите за афишей на следующий месяц в группе ВК.</p>`;
 
     // Заголовок «Афиша на …» — месяцы ближайших событий («октябрь и ноябрь», с 1 ноября — «ноябрь»)
-    const title = root.closest("section")?.querySelector(".section-title h2");
+    const title = root.closest("section")?.querySelector(".section-title h2, .app-title h1");
     const months = [...new Set(AFISHA.filter((ev) => ev.date >= T).map((ev) => ev.date.slice(0, 7)))].sort().slice(0, 2);
     if (title) title.textContent = months.length ? `Афиша на ${months.map((m) => MONTHS_NOM[+m.slice(5) - 1]).join(" и ")}` : "Афиша";
 

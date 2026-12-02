@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/fonts.css">
   <!-- ?v= — номер правки: телефон не берёт старую копию стилей из кэша -->
   <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="stylesheet" href="css/app.css?v=25">
+  <link rel="stylesheet" href="css/app.css?v=27">
 </head>
 <!-- VK мини-приложение: те же данные и запись, что на сайте (data/*.js, booking.js), в 4 вкладках. ТЗ — ../ПРОМПТ-МИНИ-АПП.md -->
 <body class="app">
@@ -74,6 +74,9 @@
 
   <main id="app-main">
     <section class="app-tab" id="afisha" aria-labelledby="t-afisha">
+      <!-- лаванда по бокам листа афиши — только на компьютере, как на главной сайта -->
+      <img class="afisha-side l" src="img/art/side-left.jpg" alt="" aria-hidden="true">
+      <img class="afisha-side r" src="img/art/side-right.jpg" alt="" aria-hidden="true">
       <div class="app-title"><span class="hand">запишитесь онлайн</span><h1>Афиша</h1></div>
       <div data-afisha></div>
     </section>
@@ -158,7 +161,9 @@
   <script src="data/mk.js?v=7"></script>
   <script src="data/afisha.js?v=4"></script>
   <script src="js/main.js?v=6"></script>
-  <script src="js/booking.js?v=4"></script>
+  <!-- shortcut: афиша приложения всегда показывает ноябрь 2026 (демо для портфолио); когда клиент даст новые даты — удалить строку -->
+  <script>window.AFISHA_TODAY = "2026-11-01";</script>
+  <script src="js/booking.js?v=6"></script>
   <script src="js/mk-page.js?v=4"></script>
   <script src="js/prazdnik.js?v=5"></script>
   <script src="js/app.js?v=6"></script>
